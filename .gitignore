@@ -9,3 +9,4 @@ data/processed/
 *.fits
 .env
 .DS_Store
+data/external/*.csv
