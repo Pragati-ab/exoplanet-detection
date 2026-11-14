@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+matplotlib
+astropy
+astroquery
+lightkurve
+scikit-learn
+
+[dev]
+pytest
+ruff
+jupyter
+ipykernel

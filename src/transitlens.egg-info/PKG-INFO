@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: transitlens
+Version: 0.1.0
+Summary: Evidence-based screening of TESS light curves for transit signals
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: matplotlib
+Requires-Dist: astropy
+Requires-Dist: astroquery
+Requires-Dist: lightkurve
+Requires-Dist: scikit-learn
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: jupyter; extra == "dev"
+Requires-Dist: ipykernel; extra == "dev"
