@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import threading
 from importlib.metadata import version
 from pathlib import Path
 
@@ -12,6 +13,10 @@ from transitlens import config
 
 class IntegrityError(RuntimeError):
     """A raw file on disk no longer matches the checksum recorded at download."""
+
+
+# Batch downloads run in several threads; one lock keeps appends and reads from interleaving.
+_MANIFEST_LOCK = threading.Lock()
 
 
 def sha256_file(path: Path, chunk_size: int = 1 << 20) -> str:
@@ -26,7 +31,7 @@ def read_manifest(manifest_path: Path | None = None) -> list[dict]:
     path = manifest_path or config.MANIFEST_PATH
     if not path.exists():
         return []
-    with path.open(encoding="utf-8") as handle:
+    with _MANIFEST_LOCK, path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
 
@@ -50,7 +55,7 @@ def record_download(
         ],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
+    with _MANIFEST_LOCK, path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(entry) + "\n")
     return entry
 
