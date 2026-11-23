@@ -7,8 +7,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from astropy.io import fits
 
+from transitlens.features.centroid import select_centroids
 from transitlens.preprocess.cadences import (
     QUALITY_BITMASK,
     CadenceReport,
@@ -41,4 +43,14 @@ def load_sector(
             crowdsap=_optional_float(header.get("CROWDSAP")),
             flfrcsap=_optional_float(header.get("FLFRCSAP")),
             bitmask=bitmask,
+        )
+
+def load_sector_centroids(
+    path: Path | str, bitmask: int = QUALITY_BITMASK
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(time, MOM_CENTR1 column, MOM_CENTR2 row) of the usable cadences of one file, read-only."""
+    with fits.open(Path(path), mode="readonly") as hdul:
+        table = hdul[1].data
+        return select_centroids(
+            table["TIME"], table["MOM_CENTR1"], table["MOM_CENTR2"], table["QUALITY"], bitmask
         )

@@ -20,6 +20,7 @@ from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
+from transitlens.features.centroid import CENTROID_FEATURES
 from transitlens.features.transit import (
     EPHEMERIS_FEATURES,
     LIGHTCURVE_FEATURES,
@@ -28,12 +29,14 @@ from transitlens.features.transit import (
 )
 
 _SYSTEMATICS_NO_NSECTORS = [f for f in SYSTEMATIC_FEATURES if f != "n_sectors"]
+_ALL_22 = EPHEMERIS_FEATURES + STELLAR_FEATURES + LIGHTCURVE_FEATURES + _SYSTEMATICS_NO_NSECTORS
 FEATURE_SETS = {
     "tmag_only": ["tmag"],
     "catalogue": EPHEMERIS_FEATURES + STELLAR_FEATURES,
     "lightcurve": LIGHTCURVE_FEATURES,
     "lightcurve+systematics": LIGHTCURVE_FEATURES + _SYSTEMATICS_NO_NSECTORS,
-    "all": EPHEMERIS_FEATURES + STELLAR_FEATURES + LIGHTCURVE_FEATURES + _SYSTEMATICS_NO_NSECTORS,
+    "all": _ALL_22,
+    "all+centroid": _ALL_22 + CENTROID_FEATURES,
     "all_with_nsectors": (
         EPHEMERIS_FEATURES + STELLAR_FEATURES + LIGHTCURVE_FEATURES + SYSTEMATIC_FEATURES
     ),
