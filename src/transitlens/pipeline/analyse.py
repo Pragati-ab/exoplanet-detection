@@ -128,6 +128,7 @@ def analyse_light_curve(
     n_candidates: int = 5, n_sectors: int | None = None,
     toi_table: pd.DataFrame | None = None, dump_times: np.ndarray | None = None,
     reference: dict[str, float] | None = None, model_features: list[str] | None = None,
+    progress: Callable[[str], None] | None = None,
 ) -> tuple[StarReport, BlsResult | None]:
     """Search, measure, score and vet one preprocessed star. ``score`` maps a feature table to
     probabilities (one per row). ``toi_table`` (columns tid, toi, pl_orbper, tfopwg_disp) and
@@ -144,6 +145,8 @@ def analyse_light_curve(
     if not any(math.isfinite(v) for v in stellar.values()):
         report.notes.append("No stellar parameters were available; duration plausibility and "
                             "brightness inputs are missing, which lowers the model's reliability.")
+    if progress:
+        progress("search")
     try:
         result = bls_search(lc.time, lc.flux, n_candidates=n_candidates)
     except ValueError as error:
@@ -156,6 +159,8 @@ def analyse_light_curve(
     if sectors == 1:
         report.notes.append("Only one sector of data: long-period signals cannot be found.")
 
+    if progress:
+        progress("score")
     rows = star_rows(lc, _signal_table(result, tic_id, stellar), crowdsap)
     table = pd.DataFrame(rows)
     usable = table["usable"].astype(bool).to_numpy()
@@ -241,12 +246,22 @@ def _tic_parameters(tic_id: int) -> dict[str, float]:
 
 def analyse_star(
     tic_id: int, model_path: Path | str = DEFAULT_MODEL_PATH, *, files: list[Path] | None = None,
-    max_sectors: int | None = None, n_candidates: int = 5,
+    max_sectors: int | None = None, n_candidates: int = 5, bundle: dict | None = None,
+    progress: Callable[[str], None] | None = None,
 ) -> tuple[StarReport, BlsResult | None, StitchedLightCurve]:
-    """The whole chain for one TIC ID. ``files`` skips the download (for stars already on disk)."""
-    bundle = load_model(model_path)
+    """The whole chain for one TIC ID. ``files`` skips the download (for stars already on disk);
+    ``bundle`` is an already loaded model (a service loads it once). ``progress`` is called with
+    the stage names download, clean, stellar, search and score as the work reaches them."""
+    def tell(stage: str) -> None:
+        if progress:
+            progress(stage)
+
+    bundle = bundle if bundle is not None else load_model(model_path)
+    tell("download")
     files = files if files is not None else _download(int(tic_id), max_sectors)
+    tell("clean")
     lc, crowdsap, n_sectors = _stitch_files(files)
+    tell("stellar")
     notes = []
     try:
         stellar = _tic_parameters(int(tic_id))
@@ -269,7 +284,7 @@ def analyse_star(
                      "explained (run scripts/add_model_reference.py).")
     report, result = analyse_light_curve(
         lc, int(tic_id), stellar, bundle["model"].predict_proba, crowdsap, n_candidates,
-        n_sectors, toi_table, dumps, reference, bundle.get("features"),
+        n_sectors, toi_table, dumps, reference, bundle.get("features"), progress,
     )
     report.notes.extend(notes)
     return report, result, lc

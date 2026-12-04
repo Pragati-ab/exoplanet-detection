@@ -16,6 +16,8 @@ dependencies = [
     "astroquery",
     "lightkurve",
     "scikit-learn",
+    "fastapi",
+    "uvicorn[standard]",
 ]
 
 [project.optional-dependencies]

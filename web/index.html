@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TransitLens</title>
+<meta name="description" content="TransitLens – vet TESS transit signals and see how planet-like they look.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="in-intro">
+
+<div id="nebula"></div>
+<canvas id="sky"></canvas>
+<canvas id="planet"></canvas>
+<canvas id="ring"></canvas>
+<div id="vignette"></div>
+
+<header id="nav">
+  <a class="brand" href="#/home" aria-label="TransitLens home">
+    <img src="assets/img/logo-mark.png" alt="">
+    <span class="wordmark">TRANSIT<b>LENS</b></span>
+  </a>
+  <nav class="navpill" id="navpill">
+    <a href="#/home" data-r="home">Home</a>
+    <a href="#/explore" data-r="explore">Explore</a>
+    <a href="#/search" data-r="search">Search</a>
+    <button id="learnBtn" type="button">Learn</button>
+  </nav>
+  <div class="navr">
+    <a class="iconbtn" href="#/search" title="Search a target" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </a>
+    <button class="iconbtn avatar" type="button" aria-label="Profile">EX</button>
+  </div>
+</header>
+
+<main id="view"></main>
+<div id="overlay"></div>
+
+<div id="warp">
+  <video muted loop playsinline preload="auto" src="assets/video/warp.mp4"></video>
+  <div class="warp-ui">
+    <img src="assets/img/logo-mark.png" alt="">
+    <h2>Jumping to target</h2>
+    <ul class="steps glass" id="steps"></ul>
+    <div class="wbar"><i id="wbar"></i></div>
+  </div>
+</div>
+<div id="bloom"></div>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Learn more"></aside>
+
+<div id="intro">
+  <video muted playsinline preload="auto" src="assets/video/intro.mp4" poster="assets/img/intro-first.jpg"></video>
+  <div class="intro-t">
+    <div class="welcome" id="welcome"><small>Welcome</small><h2>Explorer</h2></div>
+    <img class="lockup" id="lockup" src="assets/img/logo-lockup.png" alt="TransitLens">
+  </div>
+  <button class="skip" id="skip" type="button">Skip intro ›</button>
+</div>
+<div class="toast glass" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
