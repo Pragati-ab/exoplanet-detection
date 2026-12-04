@@ -1,0 +1,909 @@
+{
+  "tic_id": 1133072,
+  "n_sectors": 3,
+  "n_cadences": 43415,
+  "baseline_d": 762.0216988956497,
+  "search_baseline_d": 50.93775143382709,
+  "stellar": {
+    "tmag": 12.625,
+    "teff": 3471.0,
+    "logg": 4.74129,
+    "rad": 0.495561
+  },
+  "sde": 12.012017521354478,
+  "candidates": [
+    {
+      "rank": 1,
+      "period_d": 0.8472437004223707,
+      "epoch_btjd": 1518.3499937277086,
+      "duration_h": 3.0090076949814297,
+      "depth_ppm": 3062.836099144119,
+      "snr": 38.93524024338899,
+      "n_transits": 71,
+      "probability": 0.02037360397145458,
+      "usable": true,
+      "reason": "",
+      "possible_alias_of": null,
+      "alias_ratio": null,
+      "aliases": {
+        "1/3": null,
+        "1/2": null,
+        "2/3": 0.3199667677202706,
+        "3/2": 0.32954724201360897,
+        "2": 0.6877053930582586,
+        "3": 0.6002502675083413
+      },
+      "features": {
+        "period_d": 0.8472437004223707,
+        "duration_h": 3.0090076949814297,
+        "duration_ratio": 2.788719699809649,
+        "tmag": 12.625,
+        "teff": 3471.0,
+        "logg": 4.74129,
+        "rad": 0.495561,
+        "depth_ppm": 2652.72678991868,
+        "snr": 38.273080718900964,
+        "snr_null_z": null,
+        "n_transits": 71.0,
+        "depth_chi2_red": 1.6942316756676956,
+        "odd_even_sigma": 0.15782681478962307,
+        "secondary_snr": -10.456577250581832,
+        "secondary_depth_ratio": -0.2749769592436784,
+        "shape_ratio": 0.6117183778228396,
+        "wing_ratio": 0.13641068797896388,
+        "noise_ppm": 5544.840896193956,
+        "cdpp_dur_ppm": 583.6033470225941,
+        "crowdsap": 0.7710619966666666,
+        "edge_median_in": 2.5179962494258916,
+        "edge_frac_in": 0.10078125,
+        "n_sectors": 3.0,
+        "usable": true,
+        "reason": "",
+        "period_shift_rel": 0.0,
+        "epoch_shift_over_dur": -2.045550251927772e-13,
+        "n_in_transit": 6400.0,
+        "n_points": 43415.0,
+        "baseline_d": 762.0216988956497
+      },
+      "vetting": [
+        {
+          "name": "signal_strength",
+          "value": 38.273080718900964,
+          "uncertainty": 1.0,
+          "threshold": "pass if SNR >= 7.1, fail if < 5.0",
+          "status": "pass",
+          "reason": "Detected at 38.3 sigma, above the usual 7.1 sigma threshold."
+        },
+        {
+          "name": "transit_count",
+          "value": 71.0,
+          "uncertainty": 0.0,
+          "threshold": "pass if >= 3 transits with data, fail if < 2",
+          "status": "pass",
+          "reason": "71 transits have adequate data."
+        },
+        {
+          "name": "odd_even_depth",
+          "value": 0.15782681478962307,
+          "uncertainty": 1.0,
+          "threshold": "fail if odd and even transits differ by >= 3.0 sigma and by >= 30% of the depth",
+          "status": "pass",
+          "reason": "Odd and even transits agree (0.2 sigma apart)."
+        },
+        {
+          "name": "secondary_eclipse",
+          "value": -10.456577250581832,
+          "uncertainty": 1.0,
+          "threshold": "fail if a dip at phase 0.5 has SNR >= 7.1 and depth >= 0.5 of the primary",
+          "status": "pass",
+          "reason": "No significant dip at phase 0.5."
+        },
+        {
+          "name": "transit_shape",
+          "value": 0.6117183778228396,
+          "uncertainty": null,
+          "threshold": "pass if outer/central depth >= 0.75 (U-shaped), fail if < 0.55 (V-shaped)",
+          "status": "inconclusive",
+          "reason": "Between U- and V-shaped (ratio 0.61). Uncertainty not estimated."
+        },
+        {
+          "name": "duration_plausibility",
+          "value": 2.788719699809649,
+          "uncertainty": null,
+          "threshold": "pass if observed/expected duration is 0.3 to 1.3; fail if above 2.0 or below 0.1",
+          "status": "fail",
+          "reason": "The transit is too long for a planet around this star (2.79 times the expectation): the dimming may come from another star. Stellar-parameter uncertainty is not included."
+        },
+        {
+          "name": "edge_systematics",
+          "value": 0.10078125,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of in-transit cadences are within 0.5 d of a data gap",
+          "status": "pass",
+          "reason": "In-transit data are away from data gaps."
+        },
+        {
+          "name": "period_alias",
+          "value": null,
+          "uncertainty": null,
+          "threshold": "fail if this is a multiple/fraction of a stronger peak, or if the signal at P/2 is >= 1.0 of the signal at P",
+          "status": "inconclusive",
+          "reason": "The signal at half the period is outside the searched range."
+        },
+        {
+          "name": "momentum_dump_overlap",
+          "value": 0.014084507042253521,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of transits fall within one duration of a momentum dump",
+          "status": "pass",
+          "reason": "Transits do not line up with momentum dumps."
+        },
+        {
+          "name": "catalogue_crossmatch",
+          "value": 0.846542,
+          "uncertainty": null,
+          "threshold": "pass: matches a confirmed/known planet; fail: matches a known false positive",
+          "status": "fail",
+          "reason": "Matches TOI 566.01 (FP), catalogue period 0.84654 d."
+        }
+      ],
+      "vetting_summary": "6 of 10 checks passed; failed: duration_plausibility, catalogue_crossmatch; inconclusive: transit_shape, period_alias.",
+      "explanation": {
+        "probability": 0.02037360397145458,
+        "typical_probability": 0.9701529112815938,
+        "effects": [
+          {
+            "feature": "duration_ratio",
+            "label": "duration vs expectation",
+            "value": 2.788719699809649,
+            "typical": 0.7803709289385611,
+            "effect": -0.2773019363731069
+          },
+          {
+            "feature": "shape_ratio",
+            "label": "transit shape (U vs V)",
+            "value": 0.6117183778228396,
+            "typical": 0.7922561586571292,
+            "effect": -0.06669900423941424
+          },
+          {
+            "feature": "crowdsap",
+            "label": "contamination by nearby stars",
+            "value": 0.7710619966666666,
+            "typical": 0.9475647633333332,
+            "effect": -0.02908867330163399
+          },
+          {
+            "feature": "period_d",
+            "label": "orbital period",
+            "value": 0.8472437004223707,
+            "typical": 3.551721019424092,
+            "effect": -0.026676328048665043
+          },
+          {
+            "feature": "rad",
+            "label": "star radius",
+            "value": 0.495561,
+            "typical": 1.21,
+            "effect": 0.010857129499097543
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "period_d": 1.6944388590961559,
+      "epoch_btjd": 1518.3635891284405,
+      "duration_h": 2.889128368860602,
+      "depth_ppm": 2922.8948615941877,
+      "snr": 27.00422124681082,
+      "n_transits": 36,
+      "probability": 0.017492574566214118,
+      "usable": true,
+      "reason": "",
+      "possible_alias_of": 1,
+      "alias_ratio": 1.999942706273813,
+      "aliases": {
+        "1/3": 0.4652672073682062,
+        "1/2": 1.45963126247092,
+        "2/3": 0.344503659407876,
+        "3/2": 0.8728305369818313,
+        "2": 0.7523528731749305,
+        "3": 0.6523244866764641
+      },
+      "features": {
+        "period_d": 1.6944388590961559,
+        "duration_h": 2.889128368860602,
+        "duration_ratio": 2.125246062212651,
+        "tmag": 12.625,
+        "teff": 3471.0,
+        "logg": 4.74129,
+        "rad": 0.495561,
+        "depth_ppm": 2761.3256674485774,
+        "snr": 27.71846955691258,
+        "snr_null_z": 65.657490673851,
+        "n_transits": 36.0,
+        "depth_chi2_red": 2.007807531750156,
+        "odd_even_sigma": 0.5058931873467761,
+        "secondary_snr": 26.851282088035138,
+        "secondary_depth_ratio": 0.9772690889412031,
+        "shape_ratio": 0.6711429660022351,
+        "wing_ratio": 0.12364373925787514,
+        "noise_ppm": 5544.840896193956,
+        "cdpp_dur_ppm": 595.5880889263924,
+        "crowdsap": 0.7710619966666666,
+        "edge_median_in": 2.463879113066241,
+        "edge_frac_in": 0.11329890251775339,
+        "n_sectors": 3.0,
+        "usable": true,
+        "reason": "",
+        "period_shift_rel": 0.0,
+        "epoch_shift_over_dur": 1.2542772385726951e-12,
+        "n_in_transit": 3098.0,
+        "n_points": 43415.0,
+        "baseline_d": 762.0216988956497
+      },
+      "vetting": [
+        {
+          "name": "signal_strength",
+          "value": 27.71846955691258,
+          "uncertainty": 1.0,
+          "threshold": "pass if SNR >= 7.1, fail if < 5.0",
+          "status": "pass",
+          "reason": "Detected at 27.7 sigma, above the usual 7.1 sigma threshold."
+        },
+        {
+          "name": "transit_count",
+          "value": 36.0,
+          "uncertainty": 0.0,
+          "threshold": "pass if >= 3 transits with data, fail if < 2",
+          "status": "pass",
+          "reason": "36 transits have adequate data."
+        },
+        {
+          "name": "odd_even_depth",
+          "value": 0.5058931873467761,
+          "uncertainty": 1.0,
+          "threshold": "fail if odd and even transits differ by >= 3.0 sigma and by >= 30% of the depth",
+          "status": "pass",
+          "reason": "Odd and even transits agree (0.5 sigma apart)."
+        },
+        {
+          "name": "secondary_eclipse",
+          "value": 26.851282088035138,
+          "uncertainty": 1.0,
+          "threshold": "fail if a dip at phase 0.5 has SNR >= 7.1 and depth >= 0.5 of the primary",
+          "status": "fail",
+          "reason": "A dip of 98% of the primary depth (26.9 sigma) sits at phase 0.5: an eclipsing binary, or this period is half of the true one."
+        },
+        {
+          "name": "transit_shape",
+          "value": 0.6711429660022351,
+          "uncertainty": null,
+          "threshold": "pass if outer/central depth >= 0.75 (U-shaped), fail if < 0.55 (V-shaped)",
+          "status": "inconclusive",
+          "reason": "Between U- and V-shaped (ratio 0.67). Uncertainty not estimated."
+        },
+        {
+          "name": "duration_plausibility",
+          "value": 2.125246062212651,
+          "uncertainty": null,
+          "threshold": "pass if observed/expected duration is 0.3 to 1.3; fail if above 2.0 or below 0.1",
+          "status": "fail",
+          "reason": "The transit is too long for a planet around this star (2.13 times the expectation): the dimming may come from another star. Stellar-parameter uncertainty is not included."
+        },
+        {
+          "name": "edge_systematics",
+          "value": 0.11329890251775339,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of in-transit cadences are within 0.5 d of a data gap",
+          "status": "pass",
+          "reason": "In-transit data are away from data gaps."
+        },
+        {
+          "name": "period_alias",
+          "value": 1.999942706273813,
+          "uncertainty": null,
+          "threshold": "fail if this is a multiple/fraction of a stronger peak, or if the signal at P/2 is >= 1.0 of the signal at P",
+          "status": "fail",
+          "reason": "This period is 2.00 times that of stronger peak #1: most likely an alias of it."
+        },
+        {
+          "name": "momentum_dump_overlap",
+          "value": 0.027777777777777776,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of transits fall within one duration of a momentum dump",
+          "status": "pass",
+          "reason": "Transits do not line up with momentum dumps."
+        },
+        {
+          "name": "catalogue_crossmatch",
+          "value": 0.846542,
+          "uncertainty": null,
+          "threshold": "pass: matches a confirmed/known planet; fail: matches a known false positive",
+          "status": "fail",
+          "reason": "Matches TOI 566.01 (FP), catalogue period 0.84654 d, as a 'double' alias."
+        }
+      ],
+      "vetting_summary": "5 of 10 checks passed; failed: secondary_eclipse, duration_plausibility, period_alias, catalogue_crossmatch; inconclusive: transit_shape.",
+      "explanation": {
+        "probability": 0.017492574566214118,
+        "typical_probability": 0.9701529112815938,
+        "effects": [
+          {
+            "feature": "duration_ratio",
+            "label": "duration vs expectation",
+            "value": 2.125246062212651,
+            "typical": 0.7803709289385611,
+            "effect": -0.4562325898998108
+          },
+          {
+            "feature": "secondary_depth_ratio",
+            "label": "phase-0.5 depth relative to the transit",
+            "value": 0.9772690889412031,
+            "typical": 0.0014813988444815,
+            "effect": -0.030619922546668222
+          },
+          {
+            "feature": "crowdsap",
+            "label": "contamination by nearby stars",
+            "value": 0.7710619966666666,
+            "typical": 0.9475647633333332,
+            "effect": -0.02618852473414902
+          },
+          {
+            "feature": "secondary_snr",
+            "label": "dip at phase 0.5",
+            "value": 26.851282088035138,
+            "typical": 0.1190376589699968,
+            "effect": -0.020690158090681057
+          },
+          {
+            "feature": "tmag",
+            "label": "star brightness",
+            "value": 12.625,
+            "typical": 10.9739,
+            "effect": -0.012842899586595978
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "period_d": 2.5416735378083506,
+      "epoch_btjd": 1518.3590312843874,
+      "duration_h": 2.761454627890899,
+      "depth_ppm": 2909.3607641379344,
+      "snr": 22.46306355687243,
+      "n_transits": 25,
+      "probability": 0.0423339531989627,
+      "usable": true,
+      "reason": "",
+      "possible_alias_of": 1,
+      "alias_ratio": 2.999932057967816,
+      "aliases": {
+        "1/3": 1.705373409094016,
+        "1/2": 0.5598756526256027,
+        "2/3": 1.1683590595388416,
+        "3/2": 0.43779586075102556,
+        "2": 0.7621492237674713,
+        "3": 0.6913674056689401
+      },
+      "features": {
+        "period_d": 2.5416735378083506,
+        "duration_h": 2.761454627890899,
+        "duration_ratio": 1.7745258838347433,
+        "tmag": 12.625,
+        "teff": 3471.0,
+        "logg": 4.74129,
+        "rad": 0.495561,
+        "depth_ppm": 2851.5346317318226,
+        "snr": 23.324197343133974,
+        "snr_null_z": 1.4582125800778647,
+        "n_transits": 25.0,
+        "depth_chi2_red": 1.5141068846553039,
+        "odd_even_sigma": 1.2793712806065742,
+        "secondary_snr": -5.453629486477384,
+        "secondary_depth_ratio": -0.24823592498319944,
+        "shape_ratio": 0.6343572924079612,
+        "wing_ratio": 0.1126624455410613,
+        "noise_ppm": 5544.840896193956,
+        "cdpp_dur_ppm": 609.2008030685863,
+        "crowdsap": 0.7710619966666666,
+        "edge_median_in": 2.8792276244739696,
+        "edge_frac_in": 0.08215848322800194,
+        "n_sectors": 3.0,
+        "usable": true,
+        "reason": "",
+        "period_shift_rel": 0.0,
+        "epoch_shift_over_dur": 1.0247267568998053e-12,
+        "n_in_transit": 2057.0,
+        "n_points": 43415.0,
+        "baseline_d": 762.0216988956497
+      },
+      "vetting": [
+        {
+          "name": "signal_strength",
+          "value": 23.324197343133974,
+          "uncertainty": 1.0,
+          "threshold": "pass if SNR >= 7.1, fail if < 5.0",
+          "status": "pass",
+          "reason": "Detected at 23.3 sigma, above the usual 7.1 sigma threshold."
+        },
+        {
+          "name": "transit_count",
+          "value": 25.0,
+          "uncertainty": 0.0,
+          "threshold": "pass if >= 3 transits with data, fail if < 2",
+          "status": "pass",
+          "reason": "25 transits have adequate data."
+        },
+        {
+          "name": "odd_even_depth",
+          "value": 1.2793712806065742,
+          "uncertainty": 1.0,
+          "threshold": "fail if odd and even transits differ by >= 3.0 sigma and by >= 30% of the depth",
+          "status": "pass",
+          "reason": "Odd and even transits agree (1.3 sigma apart)."
+        },
+        {
+          "name": "secondary_eclipse",
+          "value": -5.453629486477384,
+          "uncertainty": 1.0,
+          "threshold": "fail if a dip at phase 0.5 has SNR >= 7.1 and depth >= 0.5 of the primary",
+          "status": "pass",
+          "reason": "No significant dip at phase 0.5."
+        },
+        {
+          "name": "transit_shape",
+          "value": 0.6343572924079612,
+          "uncertainty": null,
+          "threshold": "pass if outer/central depth >= 0.75 (U-shaped), fail if < 0.55 (V-shaped)",
+          "status": "inconclusive",
+          "reason": "Between U- and V-shaped (ratio 0.63). Uncertainty not estimated."
+        },
+        {
+          "name": "duration_plausibility",
+          "value": 1.7745258838347433,
+          "uncertainty": null,
+          "threshold": "pass if observed/expected duration is 0.3 to 1.3; fail if above 2.0 or below 0.1",
+          "status": "inconclusive",
+          "reason": "Duration is 1.77 times the expectation. Stellar-parameter uncertainty is not included."
+        },
+        {
+          "name": "edge_systematics",
+          "value": 0.08215848322800194,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of in-transit cadences are within 0.5 d of a data gap",
+          "status": "pass",
+          "reason": "In-transit data are away from data gaps."
+        },
+        {
+          "name": "period_alias",
+          "value": 2.999932057967816,
+          "uncertainty": null,
+          "threshold": "fail if this is a multiple/fraction of a stronger peak, or if the signal at P/2 is >= 1.0 of the signal at P",
+          "status": "fail",
+          "reason": "This period is 3.00 times that of stronger peak #1: most likely an alias of it."
+        },
+        {
+          "name": "momentum_dump_overlap",
+          "value": 0.0,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of transits fall within one duration of a momentum dump",
+          "status": "pass",
+          "reason": "Transits do not line up with momentum dumps."
+        },
+        {
+          "name": "catalogue_crossmatch",
+          "value": 0.846542,
+          "uncertainty": null,
+          "threshold": "pass: matches a confirmed/known planet; fail: matches a known false positive",
+          "status": "fail",
+          "reason": "Matches TOI 566.01 (FP), catalogue period 0.84654 d, as a 'triple' alias."
+        }
+      ],
+      "vetting_summary": "6 of 10 checks passed; failed: period_alias, catalogue_crossmatch; inconclusive: transit_shape, duration_plausibility.",
+      "explanation": {
+        "probability": 0.0423339531989627,
+        "typical_probability": 0.9701529112815938,
+        "effects": [
+          {
+            "feature": "duration_ratio",
+            "label": "duration vs expectation",
+            "value": 1.7745258838347433,
+            "typical": 0.7803709289385611,
+            "effect": -0.5579594245660321
+          },
+          {
+            "feature": "shape_ratio",
+            "label": "transit shape (U vs V)",
+            "value": 0.6343572924079612,
+            "typical": 0.7922561586571292,
+            "effect": -0.0837693154427921
+          },
+          {
+            "feature": "period_d",
+            "label": "orbital period",
+            "value": 2.5416735378083506,
+            "typical": 3.551721019424092,
+            "effect": -0.0427711678839882
+          },
+          {
+            "feature": "crowdsap",
+            "label": "contamination by nearby stars",
+            "value": 0.7710619966666666,
+            "typical": 0.9475647633333332,
+            "effect": -0.041453215847242805
+          },
+          {
+            "feature": "rad",
+            "label": "star radius",
+            "value": 0.495561,
+            "typical": 1.21,
+            "effect": 0.018808820285810286
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "period_d": 3.3888474739878567,
+      "epoch_btjd": 1520.9121654989112,
+      "duration_h": 2.9535554783200784,
+      "depth_ppm": 2733.9303354280137,
+      "snr": 19.0376865415199,
+      "n_transits": 19,
+      "probability": 0.022694167707190887,
+      "usable": true,
+      "reason": "",
+      "possible_alias_of": 1,
+      "alias_ratio": 3.999849715375207,
+      "aliases": {
+        "1/3": 0.4579016997091669,
+        "1/2": 1.3291635290498702,
+        "2/3": 0.4514840860505176,
+        "3/2": 0.8670459167965341,
+        "2": 0.7881835618422443,
+        "3": 0.6404314561163565
+      },
+      "features": {
+        "period_d": 3.3888474739878567,
+        "duration_h": 2.9535554783200784,
+        "duration_ratio": 1.7244296216367052,
+        "tmag": 12.625,
+        "teff": 3471.0,
+        "logg": 4.74129,
+        "rad": 0.495561,
+        "depth_ppm": 2647.0690716368094,
+        "snr": 19.723906963308448,
+        "snr_null_z": 3.9424345369407123,
+        "n_transits": 19.0,
+        "depth_chi2_red": 1.0183597855159487,
+        "odd_even_sigma": 1.9306786134431948,
+        "secondary_snr": 17.815466306431986,
+        "secondary_depth_ratio": 0.9913707116741924,
+        "shape_ratio": 0.5693642368875739,
+        "wing_ratio": 0.14545101480984915,
+        "noise_ppm": 5544.840896193956,
+        "cdpp_dur_ppm": 589.0563699022011,
+        "crowdsap": 0.7710619966666666,
+        "edge_median_in": 2.8388621989633975,
+        "edge_frac_in": 0.1687170474516696,
+        "n_sectors": 3.0,
+        "usable": true,
+        "reason": "",
+        "period_shift_rel": 0.0,
+        "epoch_shift_over_dur": -6.549572582286992e-13,
+        "n_in_transit": 1707.0,
+        "n_points": 43415.0,
+        "baseline_d": 762.0216988956497
+      },
+      "vetting": [
+        {
+          "name": "signal_strength",
+          "value": 19.723906963308448,
+          "uncertainty": 1.0,
+          "threshold": "pass if SNR >= 7.1, fail if < 5.0",
+          "status": "pass",
+          "reason": "Detected at 19.7 sigma, above the usual 7.1 sigma threshold."
+        },
+        {
+          "name": "transit_count",
+          "value": 19.0,
+          "uncertainty": 0.0,
+          "threshold": "pass if >= 3 transits with data, fail if < 2",
+          "status": "pass",
+          "reason": "19 transits have adequate data."
+        },
+        {
+          "name": "odd_even_depth",
+          "value": 1.9306786134431948,
+          "uncertainty": 1.0,
+          "threshold": "fail if odd and even transits differ by >= 3.0 sigma and by >= 30% of the depth",
+          "status": "pass",
+          "reason": "Odd and even transits agree (1.9 sigma apart)."
+        },
+        {
+          "name": "secondary_eclipse",
+          "value": 17.815466306431986,
+          "uncertainty": 1.0,
+          "threshold": "fail if a dip at phase 0.5 has SNR >= 7.1 and depth >= 0.5 of the primary",
+          "status": "fail",
+          "reason": "A dip of 99% of the primary depth (17.8 sigma) sits at phase 0.5: an eclipsing binary, or this period is half of the true one."
+        },
+        {
+          "name": "transit_shape",
+          "value": 0.5693642368875739,
+          "uncertainty": null,
+          "threshold": "pass if outer/central depth >= 0.75 (U-shaped), fail if < 0.55 (V-shaped)",
+          "status": "inconclusive",
+          "reason": "Between U- and V-shaped (ratio 0.57). Uncertainty not estimated."
+        },
+        {
+          "name": "duration_plausibility",
+          "value": 1.7244296216367052,
+          "uncertainty": null,
+          "threshold": "pass if observed/expected duration is 0.3 to 1.3; fail if above 2.0 or below 0.1",
+          "status": "inconclusive",
+          "reason": "Duration is 1.72 times the expectation. Stellar-parameter uncertainty is not included."
+        },
+        {
+          "name": "edge_systematics",
+          "value": 0.1687170474516696,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of in-transit cadences are within 0.5 d of a data gap",
+          "status": "pass",
+          "reason": "In-transit data are away from data gaps."
+        },
+        {
+          "name": "period_alias",
+          "value": 3.999849715375207,
+          "uncertainty": null,
+          "threshold": "fail if this is a multiple/fraction of a stronger peak, or if the signal at P/2 is >= 1.0 of the signal at P",
+          "status": "fail",
+          "reason": "This period is 4.00 times that of stronger peak #1: most likely an alias of it."
+        },
+        {
+          "name": "momentum_dump_overlap",
+          "value": 0.0,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of transits fall within one duration of a momentum dump",
+          "status": "pass",
+          "reason": "Transits do not line up with momentum dumps."
+        },
+        {
+          "name": "catalogue_crossmatch",
+          "value": null,
+          "uncertainty": null,
+          "threshold": "pass: matches a confirmed/known planet; fail: matches a known false positive",
+          "status": "inconclusive",
+          "reason": "The star has other TOIs (TOI 566.01 (0.847 d)) but none at this period."
+        }
+      ],
+      "vetting_summary": "5 of 10 checks passed; failed: secondary_eclipse, period_alias; inconclusive: transit_shape, duration_plausibility, catalogue_crossmatch.",
+      "explanation": {
+        "probability": 0.022694167707190887,
+        "typical_probability": 0.9701529112815938,
+        "effects": [
+          {
+            "feature": "duration_ratio",
+            "label": "duration vs expectation",
+            "value": 1.7244296216367052,
+            "typical": 0.7803709289385611,
+            "effect": -0.1861236969321597
+          },
+          {
+            "feature": "shape_ratio",
+            "label": "transit shape (U vs V)",
+            "value": 0.5693642368875739,
+            "typical": 0.7922561586571292,
+            "effect": -0.08107080609597016
+          },
+          {
+            "feature": "crowdsap",
+            "label": "contamination by nearby stars",
+            "value": 0.7710619966666666,
+            "typical": 0.9475647633333332,
+            "effect": -0.01680652593770862
+          },
+          {
+            "feature": "teff",
+            "label": "star temperature",
+            "value": 3471.0,
+            "typical": 5780.0,
+            "effect": 0.012507485304848973
+          },
+          {
+            "feature": "snr_null_z",
+            "label": "strength against shuffled data",
+            "value": 3.9424345369407123,
+            "typical": 26.67991392683711,
+            "effect": 0.011778577231176158
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "period_d": 4.236211119462053,
+      "epoch_btjd": 1520.0406376011551,
+      "duration_h": 2.9393365478308424,
+      "depth_ppm": 2793.460598503835,
+      "snr": 17.802421027178607,
+      "n_transits": 16,
+      "probability": 0.11924408502452323,
+      "usable": true,
+      "reason": "",
+      "possible_alias_of": 1,
+      "alias_ratio": 4.999991286273598,
+      "aliases": {
+        "1/3": 0.4534424023966176,
+        "1/2": 0.598730818188337,
+        "2/3": 0.43455642055323945,
+        "3/2": 0.5219451494948255,
+        "2": 0.7580556622819746,
+        "3": 0.7152209657334266
+      },
+      "features": {
+        "period_d": 4.236211119462053,
+        "duration_h": 2.9393365478308424,
+        "duration_ratio": 1.593093008924803,
+        "tmag": 12.625,
+        "teff": 3471.0,
+        "logg": 4.74129,
+        "rad": 0.495561,
+        "depth_ppm": 2719.0114997215355,
+        "snr": 18.43287323070125,
+        "snr_null_z": 1.5380122619853027,
+        "n_transits": 16.0,
+        "depth_chi2_red": 2.4738322098451695,
+        "odd_even_sigma": 0.6842698234096433,
+        "secondary_snr": -4.411417596541311,
+        "secondary_depth_ratio": -0.2846252805535348,
+        "shape_ratio": 0.6793045373800487,
+        "wing_ratio": 0.0759764092754037,
+        "noise_ppm": 5544.840896193956,
+        "cdpp_dur_ppm": 590.479420056876,
+        "crowdsap": 0.7710619966666666,
+        "edge_median_in": 2.0083160137849063,
+        "edge_frac_in": 0.0028308563340410475,
+        "n_sectors": 3.0,
+        "usable": true,
+        "reason": "",
+        "period_shift_rel": 0.0,
+        "epoch_shift_over_dur": -1.0116641292234732e-12,
+        "n_in_transit": 1413.0,
+        "n_points": 43415.0,
+        "baseline_d": 762.0216988956497
+      },
+      "vetting": [
+        {
+          "name": "signal_strength",
+          "value": 18.43287323070125,
+          "uncertainty": 1.0,
+          "threshold": "pass if SNR >= 7.1, fail if < 5.0",
+          "status": "pass",
+          "reason": "Detected at 18.4 sigma, above the usual 7.1 sigma threshold."
+        },
+        {
+          "name": "transit_count",
+          "value": 16.0,
+          "uncertainty": 0.0,
+          "threshold": "pass if >= 3 transits with data, fail if < 2",
+          "status": "pass",
+          "reason": "16 transits have adequate data."
+        },
+        {
+          "name": "odd_even_depth",
+          "value": 0.6842698234096433,
+          "uncertainty": 1.0,
+          "threshold": "fail if odd and even transits differ by >= 3.0 sigma and by >= 30% of the depth",
+          "status": "pass",
+          "reason": "Odd and even transits agree (0.7 sigma apart)."
+        },
+        {
+          "name": "secondary_eclipse",
+          "value": -4.411417596541311,
+          "uncertainty": 1.0,
+          "threshold": "fail if a dip at phase 0.5 has SNR >= 7.1 and depth >= 0.5 of the primary",
+          "status": "pass",
+          "reason": "No significant dip at phase 0.5."
+        },
+        {
+          "name": "transit_shape",
+          "value": 0.6793045373800487,
+          "uncertainty": null,
+          "threshold": "pass if outer/central depth >= 0.75 (U-shaped), fail if < 0.55 (V-shaped)",
+          "status": "inconclusive",
+          "reason": "Between U- and V-shaped (ratio 0.68). Uncertainty not estimated."
+        },
+        {
+          "name": "duration_plausibility",
+          "value": 1.593093008924803,
+          "uncertainty": null,
+          "threshold": "pass if observed/expected duration is 0.3 to 1.3; fail if above 2.0 or below 0.1",
+          "status": "inconclusive",
+          "reason": "Duration is 1.59 times the expectation. Stellar-parameter uncertainty is not included."
+        },
+        {
+          "name": "edge_systematics",
+          "value": 0.0028308563340410475,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of in-transit cadences are within 0.5 d of a data gap",
+          "status": "pass",
+          "reason": "In-transit data are away from data gaps."
+        },
+        {
+          "name": "period_alias",
+          "value": 4.999991286273598,
+          "uncertainty": null,
+          "threshold": "fail if this is a multiple/fraction of a stronger peak, or if the signal at P/2 is >= 1.0 of the signal at P",
+          "status": "fail",
+          "reason": "This period is 5.00 times that of stronger peak #1: most likely an alias of it."
+        },
+        {
+          "name": "momentum_dump_overlap",
+          "value": 0.0,
+          "uncertainty": null,
+          "threshold": "fail if >= 0.5 of transits fall within one duration of a momentum dump",
+          "status": "pass",
+          "reason": "Transits do not line up with momentum dumps."
+        },
+        {
+          "name": "catalogue_crossmatch",
+          "value": null,
+          "uncertainty": null,
+          "threshold": "pass: matches a confirmed/known planet; fail: matches a known false positive",
+          "status": "inconclusive",
+          "reason": "The star has other TOIs (TOI 566.01 (0.847 d)) but none at this period."
+        }
+      ],
+      "vetting_summary": "6 of 10 checks passed; failed: period_alias; inconclusive: transit_shape, duration_plausibility, catalogue_crossmatch.",
+      "explanation": {
+        "probability": 0.11924408502452323,
+        "typical_probability": 0.9701529112815938,
+        "effects": [
+          {
+            "feature": "duration_ratio",
+            "label": "duration vs expectation",
+            "value": 1.593093008924803,
+            "typical": 0.7803709289385611,
+            "effect": -0.7518457445335056
+          },
+          {
+            "feature": "crowdsap",
+            "label": "contamination by nearby stars",
+            "value": 0.7710619966666666,
+            "typical": 0.9475647633333332,
+            "effect": -0.0817065972785561
+          },
+          {
+            "feature": "snr",
+            "label": "transit signal-to-noise",
+            "value": 18.43287323070125,
+            "typical": 35.21068430069159,
+            "effect": -0.04869690223830926
+          },
+          {
+            "feature": "teff",
+            "label": "star temperature",
+            "value": 3471.0,
+            "typical": 5780.0,
+            "effect": 0.04819825548134357
+          },
+          {
+            "feature": "tmag",
+            "label": "star brightness",
+            "value": 12.625,
+            "typical": 10.9739,
+            "effect": -0.04759906060177828
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The probability measures resemblance to signals in the TOI catalogue (confirmed or known planets against false positives). It is not the probability that a planet exists, and the model has not been trained on ordinary noise peaks of stars without a TOI."
+  ]
+}
