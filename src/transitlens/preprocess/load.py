@@ -45,6 +45,7 @@ def load_sector(
             bitmask=bitmask,
         )
 
+
 def load_sector_centroids(
     path: Path | str, bitmask: int = QUALITY_BITMASK
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -54,3 +55,15 @@ def load_sector_centroids(
         return select_centroids(
             table["TIME"], table["MOM_CENTR1"], table["MOM_CENTR2"], table["QUALITY"], bitmask
         )
+
+
+MOMENTUM_DUMP_BIT = 32  # TESS quality flag: reaction-wheel momentum dump
+
+
+def load_momentum_dump_times(path: Path | str) -> np.ndarray:
+    """Times (BTJD) of the momentum dumps recorded in one SPOC file, read-only."""
+    with fits.open(Path(path), mode="readonly") as hdul:
+        table = hdul[1].data
+        time = np.asarray(table["TIME"], dtype=float)
+        flagged = (np.asarray(table["QUALITY"]).astype(int) & MOMENTUM_DUMP_BIT) != 0
+    return time[flagged & np.isfinite(time)]

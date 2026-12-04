@@ -41,3 +41,17 @@ def test_a_file_without_centroid_columns_is_an_error(tmp_path):
     _write(path, with_centroid=False)
     with pytest.raises(KeyError):
         load_sector_centroids(path)
+
+
+def test_momentum_dump_times_are_the_flagged_finite_cadences(tmp_path):
+    from astropy.io import fits as pyfits
+
+    from transitlens.preprocess.load import load_momentum_dump_times
+
+    time = np.array([1.0, 2.0, 3.0, np.nan, 5.0])
+    quality = np.array([0, 32, 0, 32, 32 | 1], dtype=np.int32)
+    columns = [pyfits.Column(name="TIME", format="D", array=time),
+               pyfits.Column(name="QUALITY", format="J", array=quality)]
+    path = tmp_path / "x.fits"
+    pyfits.HDUList([pyfits.PrimaryHDU(), pyfits.BinTableHDU.from_columns(columns)]).writeto(path)
+    assert list(load_momentum_dump_times(path)) == [2.0, 5.0]
