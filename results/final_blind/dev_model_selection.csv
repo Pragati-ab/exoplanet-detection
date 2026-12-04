@@ -1,0 +1,21 @@
+model,params,cv_auc,cv_auc_std
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15, ""max_iter"": 400}",0.9538665377030988,0.008306109026728462
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15, ""max_iter"": 200}",0.9531242611717292,0.007960504466857294
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31, ""max_iter"": 400}",0.953085350225296,0.009556671894041332
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 15, ""max_iter"": 400}",0.952709417140678,0.007525315876348575
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31, ""max_iter"": 200}",0.9524609893623419,0.009348933067979202
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31, ""max_iter"": 400}",0.9523000548263483,0.008741275749672803
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 31, ""max_iter"": 400}",0.952009009699658,0.009673621985626065
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15, ""max_iter"": 400}",0.9519654411914349,0.00763734212200719
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 15, ""max_iter"": 200}",0.9518154128601527,0.00764635975963937
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 8, ""max_iter"": 400}",0.9513665792474851,0.007112750049308918
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 8, ""max_iter"": 400}",0.951123878932773,0.006023829150319597
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 31, ""max_iter"": 200}",0.9510412990983108,0.008848012083119926
+hgb,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 8, ""max_iter"": 200}",0.9508556751085164,0.006204769329072679
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 8, ""max_iter"": 400}",0.9500441368170633,0.006787070226727918
+hgb,"{""learning_rate"": 0.05, ""max_leaf_nodes"": 8, ""max_iter"": 200}",0.9499909572484547,0.006864909337328999
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15, ""max_iter"": 200}",0.9493302570595237,0.0073932360471100755
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31, ""max_iter"": 200}",0.9491445054527198,0.008856984489077228
+rf,{},0.9488729190126237,0.00928780144097383
+hgb,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 8, ""max_iter"": 200}",0.9456617757524315,0.006024783234459058
+logreg,{},0.904437794588335,0.012430489081734712

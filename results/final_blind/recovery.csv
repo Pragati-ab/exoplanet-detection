@@ -1,0 +1,3 @@
+split,signals,recovered,same_period,recovered_fraction,same_period_fraction
+dev,1995,1608,1411,0.806015037593985,0.7072681704260652
+test,496,403,345,0.8125,0.6955645161290323
